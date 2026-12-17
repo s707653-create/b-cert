@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" width="64" height="72" role="img" aria-label="bCERT favicon"><title>bCERT favicon</title>
+<path d="M32 3 L59 11.5 V33 C59 51.5 47.5 63.5 32 69 C16.5 63.5 5 51.5 5 33 V11.5 Z" fill="#B8934A"/>
+<path d="M32 8 L54.5 15 V33.2 C54.5 48.6 45 59 32 63.8 C19 59 9.5 48.6 9.5 33.2 V15 Z" fill="#0B3D2E"/>
+<path d="M32 8 V63.8 M9.5 35 H54.5" stroke="#F7F8F6" stroke-width="3"/>
+<circle cx="32" cy="35" r="8.5" fill="#0B3D2E" stroke="#B8934A" stroke-width="3.4"/><circle cx="32" cy="35" r="3.2" fill="#B8934A"/>
+</svg>

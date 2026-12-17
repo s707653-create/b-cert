@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bCERT — Banking Computer Emergency Response Team</title>
+  <meta name="description" content="bCERT is Pakistan's sectoral CERT for the banking and payments ecosystem, hosted at the Cyber Risk Management Department, State Bank of Pakistan. Threat advisories, guidance and escalation information.">
+  <meta name="theme-color" content="#0B3D2E">
+  <script>document.documentElement.classList.add('js');</script>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ SVG SPRITE (emblem + icon set, all local) ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="bc-emblem" viewBox="0 0 64 72">
+      <path d="M32 3 L59 11.5 V33 C59 51.5 47.5 63.5 32 69 C16.5 63.5 5 51.5 5 33 V11.5 Z" fill="#B8934A"/>
+      <path d="M32 7.2 L55 14.4 V33.2 C55 49 45.3 59.6 32 64.6 C18.7 59.6 9 49 9 33.2 V14.4 Z" fill="#0B3D2E"/>
+      <path d="M32 7.4 V64.4 M9 35 H55" stroke="#F7F8F6" stroke-width="1.6" opacity=".9"/>
+      <g fill="#F7F8F6"><path d="M13.5 21 L20.5 16.6 L27.5 21 Z"/><rect x="15" y="22" width="1.9" height="5.6"/><rect x="19.55" y="22" width="1.9" height="5.6"/><rect x="24.1" y="22" width="1.9" height="5.6"/><rect x="13.5" y="28.4" width="14" height="1.7"/></g>
+      <g fill="none" stroke="#F7F8F6" stroke-width="1.3"><circle cx="42.5" cy="24" r="6.2"/><path d="M36.3 24 H48.7 M42.5 17.8 C39.6 20.5 39.6 27.5 42.5 30.2 C45.4 27.5 45.4 20.5 42.5 17.8"/></g>
+      <rect x="45.8" y="26.6" width="5.6" height="4.4" rx=".8" fill="#B8934A" stroke="#0B3D2E" stroke-width=".6"/><path d="M47 26.6 V25.3 A1.6 1.6 0 0 1 50.2 25.3 V26.6" fill="none" stroke="#B8934A" stroke-width="1.2"/>
+      <rect x="13" y="40.5" width="14" height="9" rx="1.3" fill="none" stroke="#F7F8F6" stroke-width="1.3"/><path d="M13 43.6 H27" stroke="#F7F8F6" stroke-width="1.6"/><path d="M15.5 47 H19" stroke="#F7F8F6" stroke-width="1.2"/>
+      <path d="M26 45 L29 46 V48.3 C29 50.2 27.7 51.4 26 52 C24.3 51.4 23 50.2 23 48.3 V46 Z" fill="#B8934A" stroke="#0B3D2E" stroke-width=".8"/>
+      <g fill="#F7F8F6"><rect x="37.5" y="46.5" width="2.4" height="4.5"/><rect x="41.2" y="44" width="2.4" height="7"/><rect x="44.9" y="41.5" width="2.4" height="9.5"/></g>
+      <path d="M36.8 43.2 L40.6 40 L43.2 41.8 L48.6 37.6 M45.8 37.4 H48.8 V40.4" fill="none" stroke="#B8934A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="35" r="5" fill="#0B3D2E" stroke="#B8934A" stroke-width="1.6"/><circle cx="32" cy="35" r="1.8" fill="#B8934A"/>
+    </symbol>
+
+    <!-- Icons: 24px grid, 1.75 stroke, round joins -->
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.4-7.5 10-4.4-1.6-7.5-5.4-7.5-10V6z"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.4-7.5 10-4.4-1.6-7.5-5.4-7.5-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.1L2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.4 12.6L20 3"/><path d="M16.5 6.5l3 3"/><path d="M14 9l2 2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l2 5-2.5 1.6a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2C9.7 20.5 3.5 14.3 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M12 3l9 5H3z"/><path d="M5 11v7M9.5 11v7M14.5 11v7M19 11v7"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2a6 6 0 0 1 3.5 5.8"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5"/><path d="M22 9v6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M4.5 9h15M4.5 15h15M10 3.5L8 20.5M16 3.5l-2 17"/></symbol>
+    <symbol id="i-tlp" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="3"/><circle cx="12" cy="7" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="17" r="1.4"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19"/><path d="M6 15h4"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12M12 12l-5.4 5.4M12 12l5.4 5.4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M11 17l2 2a1.4 1.4 0 0 0 2-2"/><path d="M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1.4 1.4 0 0 1-2-2L10.3 7a4 4 0 0 1 5.2-.4l.5.4h4V14"/><path d="M3 6h4l5 5"/><path d="M3 6v8h3l4 4"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12.5 15H17"/></symbol>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="utility" role="region" aria-label="Portal status">
+      <div class="container utility__inner">
+        <p class="utility__host">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-landmark"/></svg>
+          <span>Hosted at <strong>Cyber Risk Management Department (CRMD)</strong>, State Bank of Pakistan</span>
+        </p>
+        <ul class="utility__status">
+          <li>
+            <button class="posture-chip" type="button" data-scroll="#overview" aria-label="Sector posture: Guarded. Go to posture overview.">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="utility__label">Sector posture</span> <strong>GUARDED</strong>
+            </button>
+          </li>
+          <li class="utility__ro">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"/></svg>
+            <span>READ-ONLY PUBLIC PORTAL</span>
+          </li>
+          <li class="utility__pgp">
+            <button class="pgp-chip" type="button" data-copy="0x8F3C...9B2A" data-copy-label="PGP key ID" aria-label="Copy PGP key ID 0x8F3C...9B2A">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-key"/></svg>
+              <span class="utility__label">PGP</span> <code>0x8F3C…9B2A</code>
+            </button>
+          </li>
+          <!-- [DEV/PROTOTYPE ONLY] <li><span class="proto-pill" title="All values on this portal are illustrative">Prototype</span></li> -->
+        </ul>
+      </div>
+    </div>
+
+    <div class="masthead" data-masthead>
+      <div class="container masthead__inner">
+        <a class="brand" href="#top" aria-label="bCERT home — Banking CERT, CRMD, State Bank of Pakistan">
+          <svg class="brand__emblem" viewBox="0 0 64 72" aria-hidden="true"><use href="#bc-emblem"/></svg>
+          <span class="brand__text">
+            <span class="brand__name"><span class="brand__b">b</span>CERT</span>
+            <span class="brand__sub">Banking CERT · CRMD, State Bank of Pakistan</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <ul class="nav__list" data-nav>
+            <li><a class="nav__link" href="#advisories" data-nav-link>Advisories</a></li>
+            <li><a class="nav__link" href="#about" data-nav-link>About Us</a></li>
+            <li><a class="nav__link" href="#collaboration" data-nav-link>Collaboration</a></li>
+            <li><a class="nav__link" href="#resources" data-nav-link>Resources</a></li>
+            <li><a class="nav__link" href="#contact" data-nav-link>Contact Us</a></li>
+          </ul>
+          <span class="nav__indicator" aria-hidden="true" data-nav-indicator></span>
+        </nav>
+
+        <a class="btn btn--brass btn--sm masthead__cta" href="#escalation">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert"/></svg>
+          Escalation
+        </a>
+
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" data-menu-open>
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          <span class="sr-only">Open menu</span>
+        </button>
+      </div>
+      <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="drawer-scrim" data-drawer-scrim hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Menu" aria-modal="true" role="dialog" hidden data-drawer>
+    <div class="drawer__head">
+      <span class="brand brand--compact">
+        <svg class="brand__emblem" viewBox="0 0 64 72" aria-hidden="true"><use href="#bc-emblem"/></svg>
+        <span class="brand__name"><span class="brand__b">b</span>CERT</span>
+      </span>
+      <button class="icon-btn" type="button" data-menu-close>
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        <span class="sr-only">Close menu</span>
+      </button>
+    </div>
+    <nav aria-label="Mobile primary">
+      <ol class="drawer__list">
+        <li><a href="#advisories" data-drawer-link><span class="drawer__num">01</span>Advisories<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+        <li><a href="#about" data-drawer-link><span class="drawer__num">02</span>About Us<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+        <li><a href="#collaboration" data-drawer-link><span class="drawer__num">03</span>Collaboration<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+        <li><a href="#resources" data-drawer-link><span class="drawer__num">04</span>Resources<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+        <li><a href="#contact" data-drawer-link><span class="drawer__num">05</span>Contact Us<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+      </ol>
+    </nav>
+    <div class="drawer__foot">
+      <a class="btn btn--brass btn--block" href="#escalation" data-drawer-link>
+        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert"/></svg> Escalation channels
+      </a>
+      <p class="drawer__note"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"/></svg> Read-only public portal</p>
+    </div>
+  </aside>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <button class="hero__latest" type="button" data-open-advisory="bCERT-ADV-24-017">
+            <span class="tlp tlp--clear tlp--xs">TLP:CLEAR</span>
+            <span class="hero__latest-text">Latest bulletin · FortiOS SSL-VPN out-of-bounds write</span>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span>Securing Pakistan's</span></span>
+            <span class="line"><span>Banking <em>&amp;</em> Payment</span></span>
+            <span class="line"><span>Ecosystem</span></span>
+          </h1>
+
+          <p class="hero__mandate">
+            bCERT is the sectoral Computer Emergency Response Team for Pakistan's financial sector,
+            hosted within the Cyber Risk Management Department of the State Bank of Pakistan. It publishes
+            threat intelligence, security guidance and escalation instructions so that banks, payment operators
+            and their customers can act early, together.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--brass btn--lg" href="#escalation">
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+              Escalation Channels
+            </a>
+            <a class="btn btn--ghost-light btn--lg" href="#advisories">
+              Browse Threat Advisories
+              <svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </div>
+
+          <ul class="hero__assurances" aria-label="Portal security properties">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-ban"/></svg>No forms or uploads</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-eye"/></svg>No tracking or analytics</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-tlp"/></svg>TLP 2.0 marked</li>
+          </ul>
+        </div>
+
+        <!-- Vault + network illustration -->
+        <div class="hero__art">
+          <svg class="vault" viewBox="0 0 560 540" role="img" aria-labelledby="vault-title vault-desc" data-vault>
+            <title id="vault-title">Secure vault connected to the financial-sector network</title>
+            <desc id="vault-desc">A vault door at the centre, linked to banks, microfinance banks, DFIs, payment operators, EMIs and PKCERT by animated data lines.</desc>
+            <defs>
+              <radialGradient id="vgDoor" cx="45%" cy="40%" r="65%">
+                <stop offset="0" stop-color="#17644A"/>
+                <stop offset=".55" stop-color="#0D4634"/>
+                <stop offset="1" stop-color="#072A1F"/>
+              </radialGradient>
+              <linearGradient id="vgBrass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#E2C78C"/>
+                <stop offset=".5" stop-color="#B8934A"/>
+                <stop offset="1" stop-color="#7E6129"/>
+              </linearGradient>
+              <radialGradient id="vgGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#B8934A" stop-opacity=".28"/>
+                <stop offset="1" stop-color="#B8934A" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- orbit rings -->
+            <g class="vault__orbits" fill="none">
+              <circle cx="280" cy="270" r="236" stroke="rgba(255,255,255,.06)"/>
+              <circle cx="280" cy="270" r="200" stroke="rgba(184,147,74,.22)" stroke-dasharray="2 8" class="spin-slow"/>
+            </g>
+            <circle cx="280" cy="270" r="210" fill="url(#vgGlow)"/>
+
+            <!-- network links -->
+            <g class="vault__links" fill="none" stroke-linecap="round">
+              <path id="ln1" d="M86 104 Q170 150 280 270"/>
+              <path id="ln2" d="M478 86 Q400 160 280 270"/>
+              <path id="ln3" d="M520 300 Q400 300 280 270"/>
+              <path id="ln4" d="M452 478 Q380 380 280 270"/>
+              <path id="ln5" d="M100 460 Q180 380 280 270"/>
+              <path id="ln6" d="M38 282 Q160 260 280 270"/>
+            </g>
+            <g class="vault__flow" fill="none" stroke-linecap="round">
+              <use href="#ln1"/><use href="#ln2"/><use href="#ln3"/><use href="#ln4"/><use href="#ln5"/><use href="#ln6" class="flow--brass"/>
+            </g>
+
+            <!-- packets: reports flow in, advisories flow out -->
+            <g class="vault__packets">
+              <circle r="3.2" fill="#F1E2BD"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#ln1"/></animateMotion></circle>
+              <circle r="3.2" fill="#F1E2BD"><animateMotion dur="4.2s" begin="1s" repeatCount="indefinite"><mpath href="#ln3"/></animateMotion></circle>
+              <circle r="3.2" fill="#F1E2BD"><animateMotion dur="3.9s" begin="2s" repeatCount="indefinite"><mpath href="#ln5"/></animateMotion></circle>
+              <circle r="2.6" fill="#9FD3B9"><animateMotion dur="3.2s" begin=".5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#ln2"/></animateMotion></circle>
+              <circle r="2.6" fill="#9FD3B9"><animateMotion dur="3.4s" begin="1.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#ln4"/></animateMotion></circle>
+              <circle r="2.6" fill="#E2C78C"><animateMotion dur="4.6s" begin=".2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#ln6"/></animateMotion></circle>
+            </g>
+
+            <!-- vault door -->
+            <g class="vault__door">
+              <ellipse cx="280" cy="448" rx="150" ry="14" fill="rgba(0,0,0,.35)"/>
+              <circle cx="280" cy="270" r="156" fill="#06241B" stroke="rgba(255,255,255,.08)"/>
+              <circle cx="280" cy="270" r="148" fill="url(#vgDoor)" stroke="url(#vgBrass)" stroke-width="3"/>
+              <g class="vault__bolts" fill="url(#vgBrass)">
+                <circle cx="280" cy="133" r="4.2"/><circle cx="332.4" cy="143.4" r="4.2"/><circle cx="376.9" cy="173.1" r="4.2"/><circle cx="406.6" cy="217.6" r="4.2"/>
+                <circle cx="417" cy="270" r="4.2"/><circle cx="406.6" cy="322.4" r="4.2"/><circle cx="376.9" cy="366.9" r="4.2"/><circle cx="332.4" cy="396.6" r="4.2"/>
+                <circle cx="280" cy="407" r="4.2"/><circle cx="227.6" cy="396.6" r="4.2"/><circle cx="183.1" cy="366.9" r="4.2"/><circle cx="153.4" cy="322.4" r="4.2"/>
+                <circle cx="143" cy="270" r="4.2"/><circle cx="153.4" cy="217.6" r="4.2"/><circle cx="183.1" cy="173.1" r="4.2"/><circle cx="227.6" cy="143.4" r="4.2"/>
+              </g>
+              <circle cx="280" cy="270" r="122" fill="none" stroke="rgba(255,255,255,.1)"/>
+              <g class="spin-dial">
+                <circle cx="280" cy="270" r="106" fill="none" stroke="#B8934A" stroke-opacity=".6" stroke-width="9" stroke-dasharray="1.4 9.7"/>
+                <circle cx="280" cy="270" r="106" fill="none" stroke="#E2C78C" stroke-width="10" stroke-dasharray="2.2 108.8" stroke-dashoffset="-1"/>
+              </g>
+              <circle cx="280" cy="270" r="90" fill="#0A3226" stroke="url(#vgBrass)" stroke-width="2"/>
+              <g class="spin-handle" stroke="url(#vgBrass)" stroke-width="7" stroke-linecap="round">
+                <path d="M280 270 L280 196"/><path d="M280 270 L344.1 307"/><path d="M280 270 L215.9 307"/>
+                <circle cx="280" cy="192" r="8" fill="#B8934A" stroke="none"/><circle cx="347.5" cy="309" r="8" fill="#B8934A" stroke="none"/><circle cx="212.5" cy="309" r="8" fill="#B8934A" stroke="none"/>
+              </g>
+              <circle cx="280" cy="270" r="36" fill="#0B3D2E" stroke="url(#vgBrass)" stroke-width="2.5"/>
+              <use href="#bc-emblem" x="257" y="244" width="46" height="52"/>
+            </g>
+
+            <!-- nodes -->
+            <g class="vault__nodes" font-family="'Cascadia Code','JetBrains Mono',Consolas,monospace" font-size="11" font-weight="600" letter-spacing=".8">
+              <g class="node" style="--d:0s"><circle class="node__ping" cx="86" cy="104" r="7"/><circle cx="86" cy="104" r="6" fill="#0B3D2E" stroke="#E2C78C" stroke-width="2"/><rect x="100" y="80" width="76" height="22" rx="11" class="node__pill"/><text x="138" y="95" text-anchor="middle">BANKS</text></g>
+              <g class="node" style="--d:.6s"><circle class="node__ping" cx="478" cy="86" r="7"/><circle cx="478" cy="86" r="6" fill="#0B3D2E" stroke="#E2C78C" stroke-width="2"/><rect x="398" y="52" width="66" height="22" rx="11" class="node__pill"/><text x="431" y="67" text-anchor="middle">MFBs</text></g>
+              <g class="node" style="--d:1.2s"><circle class="node__ping" cx="520" cy="300" r="7"/><circle cx="520" cy="300" r="6" fill="#0B3D2E" stroke="#E2C78C" stroke-width="2"/><rect x="456" y="318" width="96" height="22" rx="11" class="node__pill"/><text x="504" y="333" text-anchor="middle">PSO / PSP</text></g>
+              <g class="node" style="--d:1.8s"><circle class="node__ping" cx="452" cy="478" r="7"/><circle cx="452" cy="478" r="6" fill="#0B3D2E" stroke="#E2C78C" stroke-width="2"/><rect x="466" y="490" width="62" height="22" rx="11" class="node__pill"/><text x="497" y="505" text-anchor="middle">EMIs</text></g>
+              <g class="node" style="--d:2.4s"><circle class="node__ping" cx="100" cy="460" r="7"/><circle cx="100" cy="460" r="6" fill="#0B3D2E" stroke="#E2C78C" stroke-width="2"/><rect x="34" y="478" width="62" height="22" rx="11" class="node__pill"/><text x="65" y="493" text-anchor="middle">DFIs</text></g>
+              <g class="node node--brass" style="--d:3s"><circle class="node__ping" cx="38" cy="282" r="8"/><circle cx="38" cy="282" r="7" fill="#B8934A" stroke="#F1E2BD" stroke-width="2"/><rect x="12" y="236" width="80" height="24" rx="12" class="node__pill node__pill--brass"/><text x="52" y="252" text-anchor="middle">PKCERT</text></g>
+            </g>
+          </svg>
+          <!-- [DEV/PROTOTYPE ONLY] <p class="hero__art-caption">Illustration · constituency links are representative</p> -->
+        </div>
+      </div>
+
+      <!-- Metrics -->
+      <div class="container">
+        <div class="metrics" role="list" aria-label="bCERT at a glance">
+          <div class="metric reveal" role="listitem">
+            <svg class="icon metric__icon" aria-hidden="true"><use href="#i-landmark"/></svg>
+            <p class="metric__value"><span data-count="120">0</span>+</p>
+            <p class="metric__label">Regulated Entities</p>
+            <p class="metric__desc">Banks, MFBs, DFIs, PSOs/PSPs and EMIs in the intended constituency.</p>
+          </div>
+          <div class="metric reveal" role="listitem">
+            <svg class="icon metric__icon" aria-hidden="true"><use href="#i-radio"/></svg>
+            <p class="metric__value">24/7/365</p>
+            <p class="metric__label">Watch Desk</p>
+            <p class="metric__desc">Round-the-clock monitoring and coordination for constituents.</p>
+          </div>
+          <div class="metric reveal" role="listitem">
+            <svg class="icon metric__icon" aria-hidden="true"><use href="#i-tlp"/></svg>
+            <p class="metric__value">TLP <span data-count="2" data-decimals="1">0</span></p>
+            <p class="metric__label">Intelligence Handling</p>
+            <p class="metric__desc">FIRST Traffic Light Protocol 2.0 markings on every product.</p>
+          </div>
+          <div class="metric reveal" role="listitem">
+            <svg class="icon metric__icon" aria-hidden="true"><use href="#i-target"/></svg>
+            <p class="metric__value">Annual</p>
+            <p class="metric__label">Cyber Drills</p>
+            <p class="metric__desc">Sector-wide tabletop and technical exercises.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OVERVIEW STRIP ============ -->
+    <section class="overview" id="overview" aria-labelledby="overview-title">
+      <!-- [DEV/PROTOTYPE ONLY] <p class="metrics__note"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"/></svg> Figures above are prototype placeholders — not verified operational statistics.</p> -->
+      <div class="container overview__grid">
+        <div class="posture reveal">
+          <div class="posture__head">
+            <h2 class="eyebrow" id="overview-title">Sector cyber posture</h2>
+            <!-- [DEV/PROTOTYPE ONLY] <span class="ph">Illustrative</span> -->
+            <span class="posture__updated">Updated weekly</span>
+          </div>
+          <p class="posture__level"><span class="posture__dot" aria-hidden="true"></span>GUARDED</p>
+          <p class="posture__desc">General risk of targeted activity against the sector. Constituents maintain heightened monitoring of internet-facing systems and payment channels.</p>
+          <div class="posture__scale" role="img" aria-label="Five-level scale: Low, Guarded (current), Elevated, High, Severe">
+            <span class="seg seg--low">Low</span>
+            <span class="seg seg--guarded is-current">Guarded</span>
+            <span class="seg seg--elevated">Elevated</span>
+            <span class="seg seg--high">High</span>
+            <span class="seg seg--severe">Severe</span>
+            <span class="posture__marker" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="latest reveal">
+          <div class="latest__head">
+            <h2 class="eyebrow">Recent bulletins</h2>
+            <a class="link-arrow" href="#advisories">All advisories <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+          <ul class="latest__list" data-latest></ul>
+        </div>
+
+        <div class="verify reveal">
+          <svg class="icon verify__icon" aria-hidden="true"><use href="#i-shield-check"/></svg>
+          <h2 class="verify__title">Verify before you act</h2>
+          <p>Authentic bCERT products are PGP-signed and published with SHA-256 checksums. Treat unsigned “bCERT” messages as suspicious.</p>
+          <a class="link-arrow link-arrow--light" href="#resources" data-open-tab="tab-sha">How to verify <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ADVISORIES ============ -->
+    <section class="section advisories" id="advisories" aria-labelledby="adv-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-head__kicker"><span class="kicker-num">01</span> Threat Advisories</p>
+          <h2 class="section-head__title" id="adv-title">Advisory bulletins for the financial sector</h2>
+          <p class="section-head__lede">Each bulletin carries a Traffic Light Protocol marking, affected technology, a threat summary, prioritised mitigations and defanged indicators.</p>
+          <!-- [DEV/PROTOTYPE ONLY] <p>The six bulletins below are <strong>sample content</strong> prepared for this prototype.</p> -->
+        </header>
+
+        <div class="adv-toolbar reveal">
+          <div class="filters" role="toolbar" aria-label="Filter advisories" data-filters>
+            <button class="chip is-active" type="button" aria-pressed="true" data-filter="all">All <span class="chip__count" data-count-for="all"></span></button>
+            <button class="chip chip--clear" type="button" aria-pressed="false" data-filter="tlp:clear"><span class="chip__dot" aria-hidden="true"></span>TLP:CLEAR <span class="chip__count" data-count-for="tlp:clear"></span></button>
+            <button class="chip chip--green" type="button" aria-pressed="false" data-filter="tlp:green"><span class="chip__dot" aria-hidden="true"></span>TLP:GREEN <span class="chip__count" data-count-for="tlp:green"></span></button>
+            <button class="chip chip--amber" type="button" aria-pressed="false" data-filter="tlp:amber"><span class="chip__dot" aria-hidden="true"></span>TLP:AMBER <span class="chip__count" data-count-for="tlp:amber"></span></button>
+            <span class="filters__sep" aria-hidden="true"></span>
+            <button class="chip" type="button" aria-pressed="false" data-filter="tag:payment"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-card"/></svg>Payment Systems <span class="chip__count" data-count-for="tag:payment"></span></button>
+            <button class="chip" type="button" aria-pressed="false" data-filter="tag:ransomware"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-lock"/></svg>Ransomware <span class="chip__count" data-count-for="tag:ransomware"></span></button>
+          </div>
+          <div class="adv-toolbar__right">
+            <p class="adv-status" aria-live="polite" data-adv-status></p>
+            <button class="btn btn--text btn--sm" type="button" data-expand-all aria-pressed="false">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-layers"/></svg><span>Expand all</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="adv-list" data-adv-list>
+          <noscript><p class="notice">Please enable JavaScript to browse advisory listings.</p></noscript>
+        </div>
+
+        <aside class="tlp-legend reveal" aria-label="TLP marking legend">
+          <p class="tlp-legend__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-tlp"/></svg> Marking legend</p>
+          <ul>
+            <li><span class="tlp tlp--clear tlp--xs">TLP:CLEAR</span> Unlimited public disclosure.</li>
+            <li><span class="tlp tlp--green tlp--xs">TLP:GREEN</span> Community-wide; not for public channels.</li>
+            <li><span class="tlp tlp--amber tlp--xs">TLP:AMBER</span> Public notice only — full detail to constituents via secure channel.</li>
+            <li><span class="tlp tlp--red tlp--xs">TLP:RED</span> Never published on this portal.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-head__kicker"><span class="kicker-num">02</span> About Us</p>
+          <h2 class="section-head__title" id="about-title">A sectoral CERT, anchored in the central bank</h2>
+        </header>
+
+        <div class="about__intro">
+          <div class="about__text reveal">
+            <blockquote class="editorial">
+              “To strengthen the cyber resilience of Pakistan's banking and payment ecosystem through trusted intelligence, coordinated response and shared preparedness.”
+              <cite>Mission statement</cite>
+            </blockquote>
+            <p><strong>bCERT</strong> operates within the <strong>Cyber Risk Management Department (CRMD)</strong> of the State Bank of Pakistan. Its role is to act as the trusted coordination point for cyber threats that affect regulated financial entities — collecting, analysing and distributing actionable intelligence, and helping institutions respond to incidents in a consistent, sector-aware way.</p>
+            <p>As a sectoral CERT, bCERT complements — rather than replaces — each institution's own security operations, and connects the sector to the national CERT ecosystem.</p>
+            <dl class="facts">
+              <div><dt>Host department</dt><dd>CRMD, State Bank of Pakistan</dd></div>
+              <div><dt>Framework</dt><dd>Designed to align with CERT Rules 2023</dd></div>
+              <div><dt>National link</dt><dd>Coordination with PKCERT</dd></div>
+              <!-- [DEV/PROTOTYPE ONLY] <div><dt>Status</dt><dd><span class="ph">Proposed · prototype</span></dd></div> -->
+              <div><dt>Constituency</dt><dd>Banks, MFBs, DFIs, PSOs/PSPs, EMIs</dd></div>
+            </dl>
+          </div>
+          <figure class="about__seal reveal">
+            <img src="assets/seal.svg" width="240" height="240" alt="bCERT ceremonial seal: shield emblem within a laurel wreath beneath a crescent and star, with the line Protecting Pakistan's Financial Ecosystem">
+            <!-- [DEV/PROTOTYPE ONLY] <figcaption>Ceremonial seal — derived from the bCERT concept mark</figcaption> -->
+          </figure>
+        </div>
+
+        <h3 class="subhead reveal">Constituency</h3>
+        <ul class="constituency" role="list">
+          <li class="c-card reveal"><svg class="icon c-card__icon" aria-hidden="true"><use href="#i-landmark"/></svg><h4>Commercial Banks</h4><p>Conventional and Islamic scheduled banks, including their digital channels.</p></li>
+          <li class="c-card reveal"><svg class="icon c-card__icon" aria-hidden="true"><use href="#i-users"/></svg><h4>Microfinance Banks</h4><p>MFBs serving underbanked customers through branchless and mobile models.</p></li>
+          <li class="c-card reveal"><svg class="icon c-card__icon" aria-hidden="true"><use href="#i-activity"/></svg><h4>DFIs</h4><p>Development finance institutions supporting long-term and sectoral lending.</p></li>
+          <li class="c-card reveal"><svg class="icon c-card__icon" aria-hidden="true"><use href="#i-server"/></svg><h4>PSOs / PSPs</h4><p>Payment system operators and providers running switches, gateways and schemes.</p></li>
+          <li class="c-card reveal"><svg class="icon c-card__icon" aria-hidden="true"><use href="#i-card"/></svg><h4>EMIs</h4><p>Electronic money institutions offering wallets and prepaid instruments.</p></li>
+        </ul>
+
+        <div class="governance reveal">
+          <div class="governance__text">
+            <h3 class="subhead">Governance &amp; information flow</h3>
+            <p>Regulated entities escalate significant incidents to bCERT through designated secure channels. bCERT analyses, correlates and returns advisories to the whole sector, while coordinating cross-sector and national matters with PKCERT.</p>
+            <ul class="legend">
+              <li><span class="legend__swatch legend__swatch--up" aria-hidden="true"></span>Escalation &amp; reporting</li>
+              <li><span class="legend__swatch legend__swatch--down" aria-hidden="true"></span>Advisories &amp; guidance</li>
+            </ul>
+            <!-- [DEV/PROTOTYPE ONLY] <p class="fine">Illustrative diagram. Reporting obligations are defined by the regulator, not by this portal.</p> -->
+          </div>
+
+          <figure class="governance__fig">
+            <!-- Wide layout -->
+            <svg class="gov gov--wide" viewBox="0 0 900 330" role="img" aria-labelledby="gov-t1">
+              <title id="gov-t1">Regulated financial entities connect to bCERT at CRMD, State Bank of Pakistan, which coordinates with PKCERT.</title>
+              <defs>
+                <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0B3D2E"/></marker>
+                <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B8934A"/></marker>
+              </defs>
+              <g class="gov__box">
+                <rect x="10" y="20" width="240" height="290" rx="14" fill="#FFFFFF" stroke="#DCE2DF"/>
+                <text x="30" y="52" class="gov__kicker">TIER 1</text>
+                <text x="30" y="76" class="gov__title">Regulated Financial Entities</text>
+                <g class="gov__rows">
+                  <rect x="30" y="96" width="200" height="34" rx="8"/><text x="46" y="118">Commercial Banks</text>
+                  <rect x="30" y="138" width="200" height="34" rx="8"/><text x="46" y="160">Microfinance Banks</text>
+                  <rect x="30" y="180" width="200" height="34" rx="8"/><text x="46" y="202">DFIs</text>
+                  <rect x="30" y="222" width="200" height="34" rx="8"/><text x="46" y="244">PSOs / PSPs</text>
+                  <rect x="30" y="264" width="200" height="34" rx="8"/><text x="46" y="286">EMIs</text>
+                </g>
+              </g>
+              <g>
+                <rect x="330" y="55" width="240" height="220" rx="16" fill="#0B3D2E"/>
+                <rect x="336" y="61" width="228" height="208" rx="12" fill="none" stroke="#B8934A" stroke-opacity=".55"/>
+                <use href="#bc-emblem" x="426" y="80" width="48" height="54"/>
+                <text x="450" y="166" text-anchor="middle" class="gov__hub">bCERT</text>
+                <text x="450" y="190" text-anchor="middle" class="gov__hubsub">CRMD · State Bank of Pakistan</text>
+                <text x="450" y="236" text-anchor="middle" class="gov__hubtag">SECTORAL CERT</text>
+              </g>
+              <g>
+                <rect x="650" y="90" width="240" height="150" rx="14" fill="#0F1E2E"/>
+                <circle cx="770" cy="132" r="18" fill="none" stroke="#B8934A" stroke-width="2"/>
+                <path d="M770 120 l9 4 v7 c0 6-4 10-9 12 c-5-2-9-6-9-12 v-7z" fill="#B8934A"/>
+                <text x="770" y="182" text-anchor="middle" class="gov__hub">PKCERT</text>
+                <text x="770" y="206" text-anchor="middle" class="gov__hubsub">National CERT</text>
+              </g>
+              <!-- flows -->
+              <path class="gov__flow gov__flow--up" d="M252 135 C290 135 292 125 326 125" marker-end="url(#arG)"/>
+              <path class="gov__flow gov__flow--down" d="M326 205 C292 205 290 215 252 215" marker-end="url(#arB)"/>
+              <path class="gov__flow gov__flow--up" d="M572 130 C608 130 612 140 646 140" marker-end="url(#arG)"/>
+              <path class="gov__flow gov__flow--down" d="M646 190 C612 190 608 200 572 200" marker-end="url(#arB)"/>
+              <text x="289" y="112" text-anchor="middle" class="gov__lbl">report</text>
+              <text x="289" y="240" text-anchor="middle" class="gov__lbl">advise</text>
+              <text x="609" y="117" text-anchor="middle" class="gov__lbl">coordinate</text>
+              <text x="609" y="225" text-anchor="middle" class="gov__lbl">intel</text>
+            </svg>
+            <!-- Narrow layout -->
+            <svg class="gov gov--tall" viewBox="0 0 340 640" role="img" aria-labelledby="gov-t2">
+              <title id="gov-t2">Regulated financial entities connect to bCERT at CRMD, State Bank of Pakistan, which coordinates with PKCERT.</title>
+              <rect x="10" y="10" width="320" height="170" rx="14" fill="#FFFFFF" stroke="#DCE2DF"/>
+              <text x="28" y="40" class="gov__kicker">TIER 1</text>
+              <text x="28" y="64" class="gov__title">Regulated Financial Entities</text>
+              <g class="gov__rows">
+                <rect x="28" y="80" width="138" height="30" rx="8"/><text x="40" y="100">Commercial Banks</text>
+                <rect x="174" y="80" width="138" height="30" rx="8"/><text x="186" y="100">Microfinance Banks</text>
+                <rect x="28" y="116" width="138" height="30" rx="8"/><text x="40" y="136">DFIs</text>
+                <rect x="174" y="116" width="138" height="30" rx="8"/><text x="186" y="136">PSOs / PSPs</text>
+                <rect x="28" y="152" width="138" height="20" rx="6" opacity="0"/>
+                <rect x="101" y="152" width="138" height="22" rx="7"/><text x="170" y="167" text-anchor="middle">EMIs</text>
+              </g>
+              <path class="gov__flow gov__flow--up" d="M130 184 V246" marker-end="url(#arG)"/>
+              <path class="gov__flow gov__flow--down" d="M210 246 V184" marker-end="url(#arB)"/>
+              <rect x="40" y="252" width="260" height="170" rx="16" fill="#0B3D2E"/>
+              <use href="#bc-emblem" x="146" y="268" width="48" height="54"/>
+              <text x="170" y="352" text-anchor="middle" class="gov__hub">bCERT</text>
+              <text x="170" y="376" text-anchor="middle" class="gov__hubsub">CRMD · State Bank of Pakistan</text>
+              <text x="170" y="404" text-anchor="middle" class="gov__hubtag">SECTORAL CERT</text>
+              <path class="gov__flow gov__flow--up" d="M130 426 V488" marker-end="url(#arG)"/>
+              <path class="gov__flow gov__flow--down" d="M210 488 V426" marker-end="url(#arB)"/>
+              <rect x="40" y="494" width="260" height="130" rx="14" fill="#0F1E2E"/>
+              <path d="M170 516 l9 4 v7 c0 6-4 10-9 12 c-5-2-9-6-9-12 v-7z" fill="#B8934A"/>
+              <text x="170" y="574" text-anchor="middle" class="gov__hub">PKCERT</text>
+              <text x="170" y="598" text-anchor="middle" class="gov__hubsub">National CERT</text>
+            </svg>
+          </figure>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar reveal">
+            <svg class="icon pillar__icon" aria-hidden="true"><use href="#i-file"/></svg>
+            <h3>Alignment with CERT Rules 2023</h3>
+            <p>bCERT functions as a sectoral CERT within the national framework of CERT Rules 2023, which provides for coordinated national and sectoral response teams. Scope, obligations and reporting arrangements are set by the competent authorities.</p>
+          </article>
+          <article class="pillar reveal">
+            <svg class="icon pillar__icon" aria-hidden="true"><use href="#i-network"/></svg>
+            <h3>Coordination with PKCERT</h3>
+            <p>Incidents with cross-sector or national implications are coordinated with PKCERT, Pakistan's national CERT, ensuring intelligence flows both ways between the financial sector and the wider national ecosystem.</p>
+          </article>
+          <article class="pillar reveal">
+            <svg class="icon pillar__icon" aria-hidden="true"><use href="#i-shield-check"/></svg>
+            <h3>Supervisory separation</h3>
+            <p>Intelligence sharing with bCERT is designed to encourage early, candid reporting. Information shared for response purposes is handled under TLP and need-to-know principles, distinct from routine supervisory activity.</p>
+          </article>
+        </div>
+
+        <h3 class="subhead reveal">How coordination works</h3>
+        <ol class="process" data-process>
+          <li class="process__step reveal"><span class="process__num">1</span><h4>Detect</h4><p>Entities, partners and open sources surface a threat or incident.</p></li>
+          <li class="process__step reveal"><span class="process__num">2</span><h4>Notify</h4><p>Constituents escalate through designated secure channels — never this website.</p></li>
+          <li class="process__step reveal"><span class="process__num">3</span><h4>Triage</h4><p>bCERT validates, correlates and assigns sector-level severity.</p></li>
+          <li class="process__step reveal"><span class="process__num">4</span><h4>Coordinate</h4><p>Affected entities, PKCERT and vendors are engaged as needed.</p></li>
+          <li class="process__step reveal"><span class="process__num">5</span><h4>Advise</h4><p>TLP-marked advisories and lessons learned go back to the sector.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ COLLABORATION ============ -->
+    <section class="section collab" id="collaboration" aria-labelledby="collab-title">
+      <div class="container">
+        <header class="section-head section-head--light reveal">
+          <p class="section-head__kicker"><span class="kicker-num">03</span> Collaboration</p>
+          <h2 class="section-head__title" id="collab-title">Preparedness is a shared discipline</h2>
+          <p class="section-head__lede">Four sector programmes build trust, skills and early warning across Pakistan's financial ecosystem.</p>
+        </header>
+
+        <div class="initiatives">
+          <article class="init reveal">
+            <div class="init__top"><span class="init__num">01</span><!-- [DEV/PROTOTYPE ONLY] <span class="ph ph--dark">Proposed</span> --></div>
+            <svg class="icon init__icon" aria-hidden="true"><use href="#i-users"/></svg>
+            <h3>Banking CISO Forum</h3>
+            <p>A closed, Chatham House forum where CISOs of regulated entities exchange threat observations and lessons learned.</p>
+            <details class="init__more">
+              <summary>What it involves <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+              <ul><li>Quarterly sessions with a TLP-marked briefing pack</li><li>Peer working groups on cloud, payments and identity</li><li>Trusted contact directory maintained by bCERT</li></ul>
+            </details>
+          </article>
+          <article class="init reveal">
+            <div class="init__top"><span class="init__num">02</span><!-- [DEV/PROTOTYPE ONLY] <span class="ph ph--dark">Proposed</span> --></div>
+            <svg class="icon init__icon" aria-hidden="true"><use href="#i-target"/></svg>
+            <h3>FinRange &amp; Cyber Drills</h3>
+            <p>Sector-wide tabletop and technical exercises that rehearse coordinated response to realistic, financial-sector scenarios.</p>
+            <details class="init__more">
+              <summary>What it involves <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+              <ul><li>Annual sector drill with payment-disruption scenarios</li><li>Isolated cyber range for hands-on blue-team practice</li><li>After-action reports shared under TLP:AMBER</li></ul>
+            </details>
+          </article>
+          <article class="init reveal">
+            <div class="init__top"><span class="init__num">03</span><!-- [DEV/PROTOTYPE ONLY] <span class="ph ph--dark">Proposed</span> --></div>
+            <svg class="icon init__icon" aria-hidden="true"><use href="#i-grad"/></svg>
+            <h3>CRMD Capability Academy</h3>
+            <p>Structured learning paths for security teams, risk officers and boards, building a common professional baseline.</p>
+            <details class="init__more">
+              <summary>What it involves <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+              <ul><li>Incident handling and threat-intelligence tracks</li><li>Board-level cyber risk briefings</li><li>Partnerships with academia for talent pipelines</li></ul>
+            </details>
+          </article>
+          <article class="init reveal">
+            <div class="init__top"><span class="init__num">04</span><!-- [DEV/PROTOTYPE ONLY] <span class="ph ph--dark">Proposed</span> --></div>
+            <svg class="icon init__icon" aria-hidden="true"><use href="#i-eye"/></svg>
+            <h3>FinPhish Watch</h3>
+            <p>Coordinated monitoring of look-alike domains, fake apps and smishing campaigns that impersonate financial institutions.</p>
+            <details class="init__more">
+              <summary>What it involves <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+              <ul><li>Shared watch-list of impersonation indicators</li><li>Coordinated takedown requests with partners</li><li>Customer-awareness messaging via official bank channels</li></ul>
+            </details>
+          </article>
+        </div>
+
+        <div class="partners reveal">
+          <div class="partners__text">
+            <h3>National &amp; international coordination</h3>
+            <p>bCERT coordinates nationally with <strong>PKCERT</strong> and builds trusted relationships with financial-sector and regional CERT communities to exchange intelligence and good practice.</p>
+            <p class="fine fine--light">Engagement with international communities is subject to each community's own membership and trust processes.</p>
+          </div>
+          <div class="orbit" aria-hidden="true">
+            <svg viewBox="0 0 360 360" class="orbit__svg">
+              <circle cx="180" cy="180" r="150" class="orbit__ring"/>
+              <circle cx="180" cy="180" r="98" class="orbit__ring orbit__ring--inner"/>
+              <g class="orbit__links">
+                <path d="M180 180 L180 82"/><path d="M180 180 L310 105"/><path d="M180 180 L310 255"/><path d="M180 180 L50 255"/><path d="M180 180 L50 105"/><path d="M180 180 L180 330"/>
+              </g>
+              <circle cx="180" cy="180" r="44" fill="#0B3D2E" stroke="#B8934A" stroke-width="2"/>
+              <use href="#bc-emblem" x="162" y="158" width="36" height="41"/>
+            </svg>
+            <span class="orbit__node orbit__node--primary" style="--x:50%;--y:22.8%">PKCERT</span>
+            <span class="orbit__node" style="--x:86%;--y:29%">FIRST</span>
+            <span class="orbit__node" style="--x:86%;--y:71%">FS-ISAC</span>
+            <span class="orbit__node" style="--x:50%;--y:91.6%">OIC-CERT</span>
+            <span class="orbit__node" style="--x:14%;--y:71%">APCERT</span>
+            <span class="orbit__node" style="--x:14%;--y:29%">Peer FS-CERTs</span>
+          </div>
+          <ul class="partners__list">
+            <li><strong>PKCERT</strong><span>National CERT — primary coordination</span></li>
+            <li><strong>FIRST</strong><span>Global forum of incident response teams</span></li>
+            <li><strong>FS-ISAC</strong><span>Financial-sector intelligence sharing</span></li>
+            <li><strong>OIC-CERT</strong><span>OIC member-state CERT collaboration</span></li>
+            <li><strong>APCERT</strong><span>Asia Pacific CERT community</span></li>
+            <li><strong>Peer FS-CERTs</strong><span>Central-bank and financial CERTs abroad</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESOURCES ============ -->
+    <section class="section resources" id="resources" aria-labelledby="res-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-head__kicker"><span class="kicker-num">04</span> Resources</p>
+          <h2 class="section-head__title" id="res-title">Reference library</h2>
+          <p class="section-head__lede">Static reference material for constituents and the public: how bCERT works, how to handle its products, and how to verify that they are authentic.</p>
+        </header>
+
+        <div class="library reveal">
+          <div class="tabs" role="tablist" aria-label="Reference library" data-tabs>
+            <button class="tab is-active" role="tab" id="tab-rfc" aria-selected="true" aria-controls="panel-rfc" tabindex="0"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-file"/></svg>RFC 2350 profile</button>
+            <button class="tab" role="tab" id="tab-tlp" aria-selected="false" aria-controls="panel-tlp" tabindex="-1"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-tlp"/></svg>TLP 2.0 guide</button>
+            <button class="tab" role="tab" id="tab-pgp" aria-selected="false" aria-controls="panel-pgp" tabindex="-1"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-key"/></svg>PGP public key</button>
+            <button class="tab" role="tab" id="tab-sha" aria-selected="false" aria-controls="panel-sha" tabindex="-1"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-hash"/></svg>SHA-256 verification</button>
+            <button class="tab" role="tab" id="tab-ref" aria-selected="false" aria-controls="panel-ref" tabindex="-1"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-book"/></svg>Reference material</button>
+            <span class="tabs__ink" aria-hidden="true" data-tabs-ink></span>
+          </div>
+
+          <!-- RFC 2350 -->
+          <div class="panel is-active" role="tabpanel" id="panel-rfc" aria-labelledby="tab-rfc" tabindex="0">
+            <div class="panel__grid">
+              <div>
+                <h3 class="panel__title">RFC 2350 profile summary</h3>
+                <p class="panel__lede">RFC 2350 describes what the public should know about a CERT: who we are, whom we serve, how to reach us and what we do.</p>
+                <!-- [DEV/PROTOTYPE ONLY] <p class="callout"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"/></svg> Prototype summary — no downloadable profile is published.</p> -->
+                <p class="callout"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"/></svg> This profile is reviewed annually and whenever team details change.</p>
+              </div>
+              <dl class="rfc">
+                <div><dt>1. Document information</dt><dd>Version 1.0 · Distributed via this portal</dd></div>
+                <div><dt>2.1 Team name</dt><dd>bCERT — Banking Computer Emergency Response Team</dd></div>
+                <div><dt>2.2 Address</dt><dd>CRMD, State Bank of Pakistan, Karachi <!-- [DEV/PROTOTYPE ONLY] <span class="ph">Placeholder</span> --></dd></div>
+                <div><dt>2.3 Time zone</dt><dd>PKT (UTC+05:00)</dd></div>
+                <div><dt>2.8 Public key</dt><dd><code>0x8F3C…9B2A</code> <!-- [DEV/PROTOTYPE ONLY] <span class="ph">Placeholder</span> --></dd></div>
+                <div><dt>3.2 Constituency</dt><dd>Commercial banks, MFBs, DFIs, PSOs/PSPs and EMIs regulated by SBP</dd></div>
+                <div><dt>3.3 Affiliation</dt><dd>Cyber Risk Management Department, State Bank of Pakistan</dd></div>
+                <div><dt>3.4 Authority</dt><dd>To be defined by the competent authority in line with CERT Rules 2023</dd></div>
+                <div><dt>4.2 Co-operation</dt><dd>PKCERT and trusted CERT communities, under TLP 2.0</dd></div>
+                <div><dt>5. Services</dt><dd>Alerts &amp; advisories · Incident coordination for constituents · Sector exercises · Awareness</dd></div>
+                <div><dt>6. Incident reporting</dt><dd>Designated secure channels for constituents only — not via this website</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- TLP -->
+          <div class="panel" role="tabpanel" id="panel-tlp" aria-labelledby="tab-tlp" tabindex="0" hidden>
+            <h3 class="panel__title">Traffic Light Protocol 2.0</h3>
+            <p class="panel__lede">TLP tells recipients how widely they may share information. The source sets the label; recipients honour it.</p>
+            <div class="tlp-grid">
+              <article class="tlp-card tlp-card--red"><span class="tlp tlp--red">TLP:RED</span><h4>For the eyes and ears of individual recipients only</h4><p>No further disclosure. Typically shared in a meeting or direct exchange.</p><p class="tlp-card__portal"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-ban"/></svg>Never on this portal</p></article>
+              <article class="tlp-card tlp-card--amber"><span class="tlp tlp--amber">TLP:AMBER</span><h4>Limited disclosure, recipients' organisations only</h4><p>Share on a need-to-know basis within the organisation and its clients. <strong>TLP:AMBER+STRICT</strong> restricts sharing to the organisation only.</p><p class="tlp-card__portal"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-lock"/></svg>Public notice only; detail via secure channel</p></article>
+              <article class="tlp-card tlp-card--green"><span class="tlp tlp--green">TLP:GREEN</span><h4>Limited disclosure, restricted to the community</h4><p>Share with peers and partner organisations in the community, but not via publicly accessible channels.</p><p class="tlp-card__portal"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-users"/></svg>Constituent community</p></article>
+              <article class="tlp-card tlp-card--clear"><span class="tlp tlp--clear">TLP:CLEAR</span><h4>Disclosure is not limited</h4><p>May be shared freely, subject to standard copyright rules.</p><p class="tlp-card__portal"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-globe"/></svg>Public</p></article>
+            </div>
+          </div>
+
+          <!-- PGP -->
+          <div class="panel" role="tabpanel" id="panel-pgp" aria-labelledby="tab-pgp" tabindex="0" hidden>
+            <div class="panel__grid">
+              <div>
+                <h3 class="panel__title">PGP public key</h3>
+                <p class="panel__lede">bCERT products are signed with an organisational OpenPGP key. Always confirm the fingerprint through a second, independent channel before trusting a key.</p>
+                <ol class="steps">
+                  <li>Obtain the key from an official source.</li>
+                  <li>Compare the full 40-character fingerprint with the value published here and through a second official channel.</li>
+                  <li>Only then mark the key as trusted and verify signatures.</li>
+                </ol>
+              </div>
+              <div class="keycard">
+                <div class="keycard__head"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span>bCERT Advisory Signing Key</span><!-- [DEV/PROTOTYPE ONLY] <span class="ph ph--dark">Placeholder</span> --><span class="keycard__status">Active</span></div>
+                <p class="keycard__label">Fingerprint</p>
+                <p class="keycard__fp"><span>8F3C</span><span>····</span><span>····</span><span>····</span><span>····</span><span>····</span><span>····</span><span>····</span><span>····</span><span>9B2A</span></p>
+                <dl class="keycard__meta">
+                  <div><dt>Short ID</dt><dd><code>0x8F3C…9B2A</code></dd></div>
+                  <!-- [DEV/PROTOTYPE ONLY] <div><dt>Algorithm</dt><dd>To be published</dd></div> --><div><dt>Algorithm</dt><dd>Ed25519 (signing)</dd></div>
+                  <!-- [DEV/PROTOTYPE ONLY] <div><dt>User ID</dt><dd>bCERT &lt;placeholder&gt;</dd></div> --><div><dt>User ID</dt><dd>bCERT Advisories</dd></div>
+                  <!-- [DEV/PROTOTYPE ONLY] <div><dt>Validity</dt><dd>To be published</dd></div> --><div><dt>Validity</dt><dd>Rotated every 24 months</dd></div>
+                </dl>
+                <button class="btn btn--outline-light btn--sm" type="button" data-copy="0x8F3C...9B2A" data-copy-label="PGP key ID">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"/></svg> Copy key ID
+                </button>
+                <!-- [DEV/PROTOTYPE ONLY] <p class="keycard__note">No real key material is published in this prototype.</p> -->
+                <p class="keycard__note">Verify this fingerprint through a second official channel before use.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SHA -->
+          <div class="panel" role="tabpanel" id="panel-sha" aria-labelledby="tab-sha" tabindex="0" hidden>
+            <h3 class="panel__title">SHA-256 verification</h3>
+            <p class="panel__lede">Each downloadable bCERT product is listed with a SHA-256 checksum. Compute the hash locally and compare it character-for-character.</p>
+            <div class="code-grid">
+              <figure class="code">
+                <figcaption><span>Windows · PowerShell</span><button class="code__copy" type="button" data-copy="Get-FileHash .\bCERT-ADV-24-017.pdf -Algorithm SHA256" data-copy-label="PowerShell command"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">Copy PowerShell command</span></button></figcaption>
+                <pre><code>Get-FileHash .\bCERT-ADV-24-017.pdf -Algorithm SHA256</code></pre>
+              </figure>
+              <figure class="code">
+                <figcaption><span>macOS · Terminal</span><button class="code__copy" type="button" data-copy="shasum -a 256 bCERT-ADV-24-017.pdf" data-copy-label="macOS command"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">Copy macOS command</span></button></figcaption>
+                <pre><code>shasum -a 256 bCERT-ADV-24-017.pdf</code></pre>
+              </figure>
+              <figure class="code">
+                <figcaption><span>Linux · Shell</span><button class="code__copy" type="button" data-copy="sha256sum bCERT-ADV-24-017.pdf" data-copy-label="Linux command"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">Copy Linux command</span></button></figcaption>
+                <pre><code>sha256sum bCERT-ADV-24-017.pdf</code></pre>
+              </figure>
+            </div>
+            <div class="hash-compare">
+              <p class="hash-compare__row"><span class="hash-compare__k">Published</span><code>3f9a…<mark>e41c</mark></code><!-- [DEV/PROTOTYPE ONLY] <span class="ph">Placeholder</span> --></p>
+              <p class="hash-compare__row"><span class="hash-compare__k">Computed</span><code>3f9a…<mark>e41c</mark></code><span class="match"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>Match</span></p>
+              <p class="fine">If the values differ in any character, do not open the file. Obtain it again from an official source.</p>
+            </div>
+          </div>
+
+          <!-- References -->
+          <div class="panel" role="tabpanel" id="panel-ref" aria-labelledby="tab-ref" tabindex="0" hidden>
+            <h3 class="panel__title">Cybersecurity reference material</h3>
+            <p class="panel__lede">Widely used frameworks and standards relevant to the financial sector. Listed for orientation; always consult the official publisher.</p>
+            <div class="refs">
+              <div class="refs__group">
+                <h4>Frameworks &amp; standards</h4>
+                <ul><li><strong>NIST Cybersecurity Framework 2.0</strong><span>Govern, Identify, Protect, Detect, Respond, Recover</span></li><li><strong>ISO/IEC 27001:2022</strong><span>Information security management systems</span></li><li><strong>PCI DSS v4.0</strong><span>Payment card data security</span></li><li><strong>SWIFT CSCF</strong><span>Customer Security Controls Framework</span></li></ul>
+              </div>
+              <div class="refs__group">
+                <h4>Threat intelligence &amp; handling</h4>
+                <ul><li><strong>MITRE ATT&amp;CK</strong><span>Adversary tactics and techniques</span></li><li><strong>FIRST CVSS v4.0</strong><span>Vulnerability severity scoring</span></li><li><strong>FIRST TLP 2.0</strong><span>Information-sharing markings</span></li><li><strong>CISA KEV Catalog</strong><span>Known exploited vulnerabilities</span></li></ul>
+              </div>
+              <div class="refs__group">
+                <h4>National context</h4>
+                <ul><li><strong>Prevention of Electronic Crimes Act, 2016</strong><span>Pakistan's cybercrime legislation</span></li><li><strong>CERT Rules 2023</strong><span>National and sectoral CERT framework</span></li><li><strong>SBP regulatory publications</strong><span>Refer to official SBP sources for applicable requirements</span></li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== BRAND IDENTITY SYSTEM — developer/brand reference, hidden from the public site.
+             To restore: remove this comment wrapper and change "[!--" / "--]" back to HTML comments.
+        
+        <div class="brandsys" id="brand">
+          <header class="brandsys__head reveal">
+            <p class="eyebrow eyebrow--brass">Identity guidelines · v0.1</p>
+            <h2 class="brandsys__title">bCERT Brand Identity System</h2>
+            <p class="section-head__lede">The rules that keep bCERT recognisable, trustworthy and consistent across every advisory, screen and document.</p>
+          </header>
+
+          <div class="brandsys__layout">
+            <nav class="brandsys__nav" aria-label="Brand system sections">
+              <ol data-brand-nav>
+                <li><a href="#brand-concept">Concept mark</a></li>
+                <li><a href="#brand-color">Colour palette</a></li>
+                <li><a href="#brand-type">Typography</a></li>
+                <li><a href="#brand-logos">Logo variations</a></li>
+                <li><a href="#brand-construct">Emblem construction</a></li>
+                <li><a href="#brand-space">Clear space &amp; sizing</a></li>
+                <li><a href="#brand-apps">Applications</a></li>
+                <li><a href="#brand-usage">Usage guidelines</a></li>
+              </ol>
+            </nav>
+
+            <div class="brandsys__body">
+              [!-- Concept --]
+              <section class="bs-block reveal" id="brand-concept" aria-labelledby="bs-concept">
+                <h3 class="bs-title" id="bs-concept"><span>00</span>Concept mark</h3>
+                <div class="concept">
+                  <figure class="concept__img">
+                    <img src="assets/img/bcert-concept-mark.jpeg" width="560" height="560" loading="lazy" alt="Supplied bCERT concept artwork: a green and gold shield with four quadrants showing a bank, a globe with a padlock, a card with a shield, and a rising chart, beneath a crescent and star, with the words BCERT Banking-CERT, Protecting Pakistan's Financial Ecosystem">
+                    <figcaption>Supplied concept artwork (raster reference)</figcaption>
+                  </figure>
+                  <div class="concept__text">
+                    <p>The vector identity is derived from the supplied concept: a <strong>quartered shield</strong> in Sovereign Green with a <strong>Muted Brass</strong> rim. The four quadrants represent the pillars the sector protects:</p>
+                    <ul class="quadrants">
+                      <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-landmark"/></svg><span><strong>Institutions</strong> — banks and DFIs</span></li>
+                      <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-globe"/></svg><span><strong>Secure connectivity</strong> — networks and channels</span></li>
+                      <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-card"/></svg><span><strong>Payments</strong> — cards, wallets and schemes</span></li>
+                      <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-activity"/></svg><span><strong>Stability</strong> — financial-system resilience</span></li>
+                    </ul>
+                    <p class="fine">At the junction sits a <strong>vault hub</strong> — the secure core where the sector's network meets. The central-bank seal from the concept is intentionally omitted from the vector marks pending institutional approval.</p>
+                  </div>
+                </div>
+              </section>
+
+              [!-- Colour --]
+              <section class="bs-block reveal" id="brand-color" aria-labelledby="bs-color">
+                <h3 class="bs-title" id="bs-color"><span>01</span>Colour palette</h3>
+                <p class="bs-lede">Core colours carry authority; brass is an accent, used sparingly. Select a swatch to copy its value.</p>
+                <div class="swatches swatches--core">
+                  <button class="swatch" type="button" data-copy="#0B3D2E" data-copy-label="Sovereign Green" style="--sw:#0B3D2E;--on:#fff"><span class="swatch__chip"></span><span class="swatch__name">Sovereign Green</span><code>#0B3D2E</code><span class="swatch__role">Primary · authority</span></button>
+                  <button class="swatch" type="button" data-copy="#0F1E2E" data-copy-label="Deep Slate Navy" style="--sw:#0F1E2E;--on:#fff"><span class="swatch__chip"></span><span class="swatch__name">Deep Slate Navy</span><code>#0F1E2E</code><span class="swatch__role">Text · dark surfaces</span></button>
+                  <button class="swatch" type="button" data-copy="#B8934A" data-copy-label="Muted Brass" style="--sw:#B8934A;--on:#0F1E2E"><span class="swatch__chip"></span><span class="swatch__name">Muted Brass</span><code>#B8934A</code><span class="swatch__role">Accent · ≤10% of area</span></button>
+                  <button class="swatch" type="button" data-copy="#F7F8F6" data-copy-label="Warm Alabaster" style="--sw:#F7F8F6;--on:#0F1E2E"><span class="swatch__chip swatch__chip--light"></span><span class="swatch__name">Warm Alabaster</span><code>#F7F8F6</code><span class="swatch__role">Page background</span></button>
+                  <button class="swatch" type="button" data-copy="#FFFFFF" data-copy-label="White" style="--sw:#FFFFFF;--on:#0F1E2E"><span class="swatch__chip swatch__chip--light"></span><span class="swatch__name">White</span><code>#FFFFFF</code><span class="swatch__role">Cards · surfaces</span></button>
+                  <button class="swatch" type="button" data-copy="#DCE2DF" data-copy-label="Border Grey" style="--sw:#DCE2DF;--on:#0F1E2E"><span class="swatch__chip swatch__chip--light"></span><span class="swatch__name">Border Grey</span><code>#DCE2DF</code><span class="swatch__role">Rules · dividers</span></button>
+                </div>
+                <p class="bs-sub">Traffic Light Protocol — functional colours, used only for TLP markings</p>
+                <div class="swatches swatches--tlp">
+                  <button class="swatch swatch--sm" type="button" data-copy="#475569" data-copy-label="TLP:CLEAR" style="--sw:#475569"><span class="swatch__chip"></span><span class="swatch__name">TLP:CLEAR</span><code>#475569</code></button>
+                  <button class="swatch swatch--sm" type="button" data-copy="#15803D" data-copy-label="TLP:GREEN" style="--sw:#15803D"><span class="swatch__chip"></span><span class="swatch__name">TLP:GREEN</span><code>#15803D</code></button>
+                  <button class="swatch swatch--sm" type="button" data-copy="#D97706" data-copy-label="TLP:AMBER" style="--sw:#D97706"><span class="swatch__chip"></span><span class="swatch__name">TLP:AMBER</span><code>#D97706</code></button>
+                  <button class="swatch swatch--sm" type="button" data-copy="#C62828" data-copy-label="TLP:RED" style="--sw:#C62828"><span class="swatch__chip"></span><span class="swatch__name">TLP:RED</span><code>#C62828</code></button>
+                </div>
+                <div class="ratio-bar" aria-label="Recommended colour proportions">
+                  <span style="--w:46%;--c:#F7F8F6;--t:#0F1E2E">Alabaster 46%</span>
+                  <span style="--w:28%;--c:#0B3D2E;--t:#fff">Green 28%</span>
+                  <span style="--w:18%;--c:#0F1E2E;--t:#fff">Navy 18%</span>
+                  <span style="--w:8%;--c:#B8934A;--t:#0F1E2E">Brass</span>
+                </div>
+              </section>
+
+              [!-- Typography --]
+              <section class="bs-block reveal" id="brand-type" aria-labelledby="bs-type">
+                <h3 class="bs-title" id="bs-type"><span>02</span>Typography</h3>
+                <p class="bs-lede">System fonts only — fast, private and dependable offline. Four voices, each with one job.</p>
+                <div class="type-specimen">
+                  <div class="type-row"><div class="type-meta"><span>Display / H1</span><code>Segoe UI · 700 · 56/1.05</code></div><p class="t-display">Sector resilience</p></div>
+                  <div class="type-row"><div class="type-meta"><span>Heading / H2</span><code>Segoe UI · 650 · 36/1.15</code></div><p class="t-h2">Advisory bulletins</p></div>
+                  <div class="type-row"><div class="type-meta"><span>Heading / H3</span><code>Segoe UI · 600 · 22/1.3</code></div><p class="t-h3">Recommended mitigations</p></div>
+                  <div class="type-row"><div class="type-meta"><span>Body</span><code>Segoe UI · 400 · 17/1.65</code></div><p class="t-body">bCERT publishes threat intelligence and guidance so that institutions can act early and consistently.</p></div>
+                  <div class="type-row"><div class="type-meta"><span>Editorial</span><code>Georgia · italic · 24/1.45</code></div><p class="t-editorial">“Trusted intelligence, coordinated response.”</p></div>
+                  <div class="type-row"><div class="type-meta"><span>Technical</span><code>Cascadia Code / JetBrains Mono</code></div><p class="t-mono">bCERT-ADV-24-017 · CVE-2024-21762 · 198[.]51[.]100[.]47</p></div>
+                </div>
+              </section>
+
+              [!-- Logos --]
+              <section class="bs-block reveal" id="brand-logos" aria-labelledby="bs-logos">
+                <h3 class="bs-title" id="bs-logos"><span>03</span>Logo variations</h3>
+                <div class="logo-grid">
+                  <figure class="logo-tile logo-tile--wide"><div class="logo-tile__stage"><img src="assets/logo-horizontal-light.svg" width="344" height="72" alt="Primary horizontal bCERT logo for light backgrounds"></div><figcaption><strong>Primary horizontal</strong><code>logo-horizontal-light.svg</code></figcaption></figure>
+                  <figure class="logo-tile logo-tile--wide logo-tile--dark"><div class="logo-tile__stage"><img src="assets/logo-horizontal-dark.svg" width="344" height="72" alt="Reversed horizontal bCERT logo for dark backgrounds"></div><figcaption><strong>Reversed — dark backgrounds</strong><code>logo-horizontal-dark.svg</code></figcaption></figure>
+                  <figure class="logo-tile logo-tile--green"><div class="logo-tile__stage"><img src="assets/logo-horizontal-dark.svg" width="344" height="72" alt="Reversed bCERT logo on Sovereign Green"></div><figcaption><strong>On Sovereign Green</strong><code>logo-horizontal-dark.svg</code></figcaption></figure>
+                  <figure class="logo-tile"><div class="logo-tile__stage"><img src="assets/logo-horizontal-mono.svg" width="344" height="72" alt="Monochrome bCERT logo"></div><figcaption><strong>Monochrome</strong><code>logo-horizontal-mono.svg</code></figcaption></figure>
+                  <figure class="logo-tile logo-tile--emblem"><div class="logo-tile__stage"><img src="assets/emblem.svg" width="64" height="72" alt="Compact bCERT emblem"><img src="assets/favicon.svg" width="32" height="36" alt="bCERT favicon at small size"></div><figcaption><strong>Compact emblem &amp; favicon</strong><code>emblem.svg · favicon.svg</code></figcaption></figure>
+                  <figure class="logo-tile logo-tile--emblem"><div class="logo-tile__stage"><img src="assets/seal.svg" width="120" height="120" alt="bCERT ceremonial seal"></div><figcaption><strong>Ceremonial seal</strong><code>seal.svg</code></figcaption></figure>
+                </div>
+              </section>
+
+              [!-- Construction --]
+              <section class="bs-block reveal" id="brand-construct" aria-labelledby="bs-construct">
+                <h3 class="bs-title" id="bs-construct"><span>04</span>Emblem construction</h3>
+                <div class="construct">
+                  <div class="construct__stage" data-construct>
+                    <svg viewBox="-8 -6 80 84" class="construct__svg" role="img" aria-label="bCERT emblem with optional construction guides">
+                      <rect x="-8" y="-6" width="80" height="84" fill="url(#cgrid)"/>
+                      <defs><pattern id="cgrid" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="#DCE2DF" stroke-width=".2"/></pattern></defs>
+                      <use href="#bc-emblem" x="0" y="0" width="64" height="72"/>
+                      <g class="guides" fill="none" stroke-width=".45">
+                        <path class="g g--axis" d="M32 -4 V76"/>
+                        <path class="g g--axis" d="M-6 35 H70"/>
+                        <circle class="g g--circle" cx="32" cy="35" r="5"/>
+                        <circle class="g g--circle" cx="32" cy="35" r="13.5"/>
+                        <circle class="g g--circle" cx="32" cy="35" r="27"/>
+                        <path class="g g--box" d="M5 3 H59 V69 H5 Z"/>
+                        <path class="g g--angle" d="M32 3 L59 11.5 M32 3 L5 11.5"/>
+                      </g>
+                      <g class="guides-labels" font-family="Consolas, monospace" font-size="3.2">
+                        <text x="60.5" y="10">17.5°</text>
+                        <text x="33" y="-1.5">axis</text>
+                        <text x="47" y="66">1 : 1.125</text>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="construct__text">
+                    <button class="btn btn--outline btn--sm" type="button" data-construct-toggle aria-pressed="false">
+                      <svg class="icon icon--sm" aria-hidden="true"><use href="#i-grid"/></svg><span>Show construction guides</span>
+                    </button>
+                    <ol class="construct__list">
+                      <li><strong>Proportion.</strong> The shield sits in a 64 × 72 unit frame (1 : 1.125).</li>
+                      <li><strong>Crown.</strong> The shoulders fall at a 17.5° pitch from the central apex.</li>
+                      <li><strong>Quartering.</strong> Axes cross at the optical centre, 35 units from the top.</li>
+                      <li><strong>Vault hub.</strong> Concentric circles on a 5 : 13.5 : 27 rhythm define the hub and icon zones.</li>
+                      <li><strong>Rim.</strong> The brass rim is a constant 4-unit offset of the inner shield.</li>
+                    </ol>
+                  </div>
+                </div>
+              </section>
+
+              [!-- Clear space --]
+              <section class="bs-block reveal" id="brand-space" aria-labelledby="bs-space">
+                <h3 class="bs-title" id="bs-space"><span>05</span>Clear space &amp; minimum size</h3>
+                <div class="space">
+                  <figure class="space__demo">
+                    <div class="space__frame">
+                      <span class="space__x space__x--t">x</span><span class="space__x space__x--r">x</span><span class="space__x space__x--b">x</span><span class="space__x space__x--l">x</span>
+                      <img src="assets/logo-horizontal-light.svg" width="344" height="72" alt="bCERT logo surrounded by a clear-space boundary">
+                    </div>
+                    <figcaption><strong>x</strong> = height of the lowercase “b” in the wordmark. Keep at least <strong>1x</strong> clear on every side.</figcaption>
+                  </figure>
+                  <div class="space__sizes">
+                    <div class="minsize"><img src="assets/logo-horizontal-light.svg" width="120" height="25" alt="Horizontal logo at minimum size, 120 pixels wide"><p><strong>120 px</strong> / 32 mm<br>Horizontal minimum</p></div>
+                    <div class="minsize"><img src="assets/emblem.svg" width="24" height="27" alt="Emblem at minimum size, 24 pixels wide"><p><strong>24 px</strong> / 7 mm<br>Emblem minimum</p></div>
+                    <div class="minsize"><img src="assets/favicon.svg" width="16" height="18" alt="Favicon at 16 pixels"><p><strong>16 px</strong><br>Favicon (simplified)</p></div>
+                  </div>
+                </div>
+              </section>
+
+              [!-- Applications --]
+              <section class="bs-block reveal" id="brand-apps" aria-labelledby="bs-apps">
+                <h3 class="bs-title" id="bs-apps"><span>06</span>Light &amp; dark applications</h3>
+                <div class="apps">
+                  <figure class="app app--doc">
+                    <div class="doc">
+                      <div class="doc__head"><img src="assets/logo-horizontal-light.svg" width="172" height="36" alt=""><span class="tlp tlp--green tlp--xs">TLP:GREEN</span></div>
+                      <p class="doc__id">bCERT-ADV-24-009 · 11 JAN 2024</p>
+                      <p class="doc__title">Ivanti Connect Secure authentication bypass and command injection</p>
+                      <span class="doc__line"></span><span class="doc__line"></span><span class="doc__line doc__line--short"></span>
+                      <div class="doc__foot"><span>CRMD · State Bank of Pakistan</span><span>Page 1 of 3</span></div>
+                    </div>
+                    <figcaption>Light · advisory document header</figcaption>
+                  </figure>
+                  <figure class="app app--slide">
+                    <div class="slide">
+                      <img src="assets/logo-horizontal-dark.svg" width="190" height="40" alt="">
+                      <p class="slide__kicker">Banking CISO Forum · Q1 Briefing</p>
+                      <p class="slide__title">Sector threat landscape</p>
+                      <span class="slide__rule"></span>
+                      <p class="slide__foot">TLP:AMBER · Illustrative</p>
+                    </div>
+                    <figcaption>Dark · briefing title slide</figcaption>
+                  </figure>
+                  <figure class="app app--badge">
+                    <div class="badge-card">
+                      <div class="badge-card__top"><svg viewBox="0 0 64 72" width="40" height="45" aria-hidden="true"><use href="#bc-emblem"/></svg><span>bCERT<small>Watch Desk</small></span></div>
+                      <span class="badge-card__photo" aria-hidden="true"></span>
+                      <p class="badge-card__name">Analyst Name</p>
+                      <p class="badge-card__role">Incident Coordinator</p>
+                      <p class="badge-card__id">ID · 0000-PLACEHOLDER</p>
+                    </div>
+                    <figcaption>Credential · placeholder</figcaption>
+                  </figure>
+                </div>
+              </section>
+
+              [!-- Usage --]
+              <section class="bs-block reveal" id="brand-usage" aria-labelledby="bs-usage">
+                <h3 class="bs-title" id="bs-usage"><span>07</span>Usage guidelines</h3>
+                <div class="usage">
+                  <figure class="use use--do"><div class="use__stage"><img src="assets/emblem.svg" width="64" height="72" alt=""></div><figcaption><span class="use__tag use__tag--do"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>Do</span>Use approved artwork at its native proportions.</figcaption></figure>
+                  <figure class="use use--do"><div class="use__stage use__stage--dark"><img src="assets/logo-horizontal-dark.svg" width="172" height="36" alt=""></div><figcaption><span class="use__tag use__tag--do"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>Do</span>Use the reversed logo on Navy or Green.</figcaption></figure>
+                  <figure class="use use--dont"><div class="use__stage"><img class="dont-stretch" src="assets/emblem.svg" width="64" height="72" alt=""></div><figcaption><span class="use__tag use__tag--dont"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-x"/></svg>Don't</span>Stretch, squash or skew the emblem.</figcaption></figure>
+                  <figure class="use use--dont"><div class="use__stage"><img class="dont-recolor" src="assets/emblem.svg" width="64" height="72" alt=""></div><figcaption><span class="use__tag use__tag--dont"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-x"/></svg>Don't</span>Recolour outside the approved palette.</figcaption></figure>
+                  <figure class="use use--dont"><div class="use__stage"><img class="dont-glow" src="assets/emblem.svg" width="64" height="72" alt=""></div><figcaption><span class="use__tag use__tag--dont"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-x"/></svg>Don't</span>Add glows, neon or “hacker” effects.</figcaption></figure>
+                  <figure class="use use--dont"><div class="use__stage use__stage--busy"><img src="assets/logo-horizontal-light.svg" width="172" height="36" alt=""></div><figcaption><span class="use__tag use__tag--dont"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-x"/></svg>Don't</span>Place on busy or low-contrast backgrounds.</figcaption></figure>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+        ===== END BRAND IDENTITY SYSTEM ===== -->
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head section-head--light reveal">
+          <p class="section-head__kicker"><span class="kicker-num">05</span> Contact Us</p>
+          <h2 class="section-head__title" id="contact-title">Reaching bCERT</h2>
+          <!-- [DEV/PROTOTYPE ONLY] <p class="section-head__lede">All contact details below are placeholders for this prototype. Verified channels would be published only after institutional approval.</p> -->
+          <p class="section-head__lede">Choose the right channel for your situation. Constituents should always use the secure channels issued to them.</p>
+        </header>
+
+        <div class="notice-banner reveal" role="note">
+          <svg class="icon notice-banner__icon" aria-hidden="true"><use href="#i-ban"/></svg>
+          <div>
+            <p class="notice-banner__title">bCERT does not accept incident submissions, file uploads, or attachments through this public website.</p>
+            <p>This portal is read-only. It contains no forms and transmits no information.</p>
+          </div>
+        </div>
+
+        <div class="escalation" id="escalation" tabindex="-1">
+          <h3 class="subhead subhead--light reveal">Escalation channels — who should go where</h3>
+          <div class="esc-grid">
+            <article class="esc reveal">
+              <span class="esc__tier">Constituents</span>
+              <svg class="icon esc__icon" aria-hidden="true"><use href="#i-landmark"/></svg>
+              <h4>Regulated entities</h4>
+              <p>Banks, MFBs, DFIs, PSOs/PSPs and EMIs escalate through the designated secure channel communicated to their CISO by CRMD.</p>
+              <p class="esc__ph"><span class="esc__label">Channel issued privately</span></p>
+            </article>
+            <article class="esc reveal">
+              <span class="esc__tier">Public</span>
+              <svg class="icon esc__icon" aria-hidden="true"><use href="#i-users"/></svg>
+              <h4>Bank customers</h4>
+              <p>Contact your bank immediately using the helpline printed on your card or listed on the bank's official website. bCERT does not handle individual account matters.</p>
+              <p class="esc__ph"><span class="esc__label">Use your bank's official helpline</span></p>
+            </article>
+            <article class="esc reveal">
+              <span class="esc__tier">National</span>
+              <svg class="icon esc__icon" aria-hidden="true"><use href="#i-network"/></svg>
+              <h4>Non-financial incidents</h4>
+              <p>Incidents outside the financial sector are a matter for PKCERT, Pakistan's national CERT, through its official channels.</p>
+              <p class="esc__ph"><span class="esc__label">Refer to PKCERT</span></p>
+            </article>
+            <article class="esc reveal">
+              <span class="esc__tier">Researchers</span>
+              <svg class="icon esc__icon" aria-hidden="true"><use href="#i-key"/></svg>
+              <h4>Vulnerability disclosure</h4>
+              <p>Security researchers can use PGP-encrypted email for coordinated disclosure affecting the sector.</p>
+              <p class="esc__ph"><span class="esc__label">PGP-encrypted email</span></p>
+            </article>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card reveal">
+            <svg class="icon contact-card__icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            <h4>PGP-encrypted email</h4>
+            <p class="contact-card__value mono">contact [at] bcert.placeholder</p>
+            <p>Encrypt to key <code>0x8F3C…9B2A</code>. Unencrypted sensitive information should not be sent.</p>
+            <!-- [DEV/PROTOTYPE ONLY] <span class="ph">Placeholder</span> -->
+          </article>
+          <article class="contact-card reveal">
+            <svg class="icon contact-card__icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            <h4>Institutional telephone</h4>
+            <p class="contact-card__value mono">+92 21 XXXX XXXX</p>
+            <p>Dedicated line for constituents' designated security contacts.</p>
+            <!-- [DEV/PROTOTYPE ONLY] <span class="ph">Placeholder</span> -->
+          </article>
+          <article class="contact-card reveal">
+            <svg class="icon contact-card__icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <h4>Operating hours</h4>
+            <p class="contact-card__value">Mon – Fri · 09:00 – 17:00 PKT</p>
+            <p>Watch-desk coverage for constituents 24/7/365.</p>
+            <!-- [DEV/PROTOTYPE ONLY] <span class="ph">Illustrative</span> -->
+          </article>
+          <article class="contact-card reveal">
+            <svg class="icon contact-card__icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <h4>Postal address</h4>
+            <address class="contact-card__value">bCERT, Cyber Risk Management Department<br>State Bank of Pakistan<br>I.I. Chundrigar Road, Karachi</address>
+            <!-- [DEV/PROTOTYPE ONLY] <span class="ph">Placeholder</span> -->
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="assets/logo-horizontal-dark.svg" width="250" height="52" alt="bCERT — Banking CERT, CRMD, State Bank of Pakistan">
+          <p>The Banking Computer Emergency Response Team, hosted at the Cyber Risk Management Department, State Bank of Pakistan.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Footer">
+          <h2 class="footer__h">Navigate</h2>
+          <ul>
+            <li><a href="#advisories">Advisories</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#collaboration">Collaboration</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </nav>
+        <div class="footer__notes">
+          <h2 class="footer__h">Portal notice</h2>
+          <p><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"/></svg> Read-only public portal: no forms, uploads, accounts, cookies, analytics or third-party scripts.</p>
+          <p><svg class="icon icon--sm" aria-hidden="true"><use href="#i-network"/></svg> bCERT coordinates national and cross-sector matters with PKCERT.</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 bCERT · CRMD, State Bank of Pakistan. All rights reserved. <!-- [DEV/PROTOTYPE ONLY] <span class="ph ph--dark">Copyright placeholder</span> --></p>
+        <!-- [DEV/PROTOTYPE ONLY] <p class="footer__proto">Frontend prototype for stakeholder review. Advisories, figures and contact details are illustrative and do not represent live operations or official SBP policy.</p> -->
+        <p class="footer__proto">Information on this portal is provided for awareness. Always verify bCERT products using the published PGP key and SHA-256 checksums.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top with progress ring -->
+  <a class="to-top" href="#top" data-to-top aria-label="Back to top">
+    <svg class="to-top__ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="to-top__track"/><circle cx="24" cy="24" r="21" class="to-top__bar" data-to-top-bar/></svg>
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </a>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
